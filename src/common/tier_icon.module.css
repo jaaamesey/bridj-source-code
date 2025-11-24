@@ -1,0 +1,13 @@
+.container {
+  display: flex;
+  gap: 6px;
+  opacity: 0.4;
+}
+
+.item {
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}

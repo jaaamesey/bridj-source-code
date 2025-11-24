@@ -1,0 +1,53 @@
+.rootOverrideRetry {
+  --bg-color: rgb(70 76 86);
+}
+
+.rootOverridePractice {
+  --bg-color: rgb(64 73 64);
+}
+
+.rootOverrideCustom {
+  --bg-color: rgb(73, 61, 3);
+}
+
+.rootOverrideArchive {
+  --bg-color: rgb(73 64 64);
+}
+
+.rootOverrideInfinite {
+  --bg-color: rgb(28, 37, 122);
+}
+
+.rootOverrideTimeTrial {
+  --bg-color: rgb(70 8 8);
+}
+
+.retry {
+  --bg-color-puzzle-panel: rgb(133 140 151);
+  --border-color-puzzle-panel: #ade3e3;
+}
+
+.practice {
+  --bg-color-puzzle-panel: rgb(133 151 140);
+  --border-color-puzzle-panel: #ade3d0;
+}
+
+.archive {
+  --bg-color-puzzle-panel: rgb(154 132 130);
+  --border-color-puzzle-panel: #dbc3c2;
+}
+
+.custom {
+  --bg-color-puzzle-panel: rgb(183, 150, 78);
+  --border-color-puzzle-panel: #d9dbc2;
+}
+
+.infinite {
+  --bg-color-puzzle-panel: rgb(113, 121, 159);
+  --border-color-puzzle-panel: #9ea7d6;
+}
+
+.timeTrial {
+  --bg-color-puzzle-panel: rgba(191, 15, 15, 0.75);
+  --border-color-puzzle-panel: #e95834;
+}

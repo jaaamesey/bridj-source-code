@@ -1,0 +1,22 @@
+.container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  --bg-color-puzzle-panel: rgb(152, 143, 165);
+  --border-color-puzzle-panel: #b0b0b0;
+}
+
+.tallViewport .container {
+  max-height: 780px;
+  overflow: hidden;
+  box-shadow: #ffffff11 0px 0px 100px;
+  border: solid #00000011 4px;
+  border-radius: 16px;
+}
+

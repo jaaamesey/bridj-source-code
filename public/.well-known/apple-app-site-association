@@ -1,0 +1,18 @@
+{
+  "applinks": {
+      "details": [
+           {
+             "appIDs": [ "4AR7VGX63N.link.bridj.bridj" ],
+             "components": [
+               {
+                  "/": "/*",
+                  "comment": "Matches any URL"
+               }
+             ]
+           }
+       ]
+   },
+   "webcredentials": {
+      "apps": [ "4AR7VGX63N.link.bridj.bridj" ]
+   }
+}

@@ -1,0 +1,50 @@
+.board * {
+  will-change: transform;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: #111;
+  font-size: 2.2em;
+  font-weight: 600;
+  transition:
+    filter 0.2s,
+    border 0.3s,
+    box-shadow 0.45s;
+}
+
+.tileText {
+  transition: transform 0.3s;
+}
+
+.tileFormingWord .tileText {
+  transform: scale(1.182);
+}
+
+.tileFormingWord {
+  filter: invert(0.935);
+  box-shadow:
+    0px 0px 20px -3px rgba(0, 0, 0, 0.3),
+    inset 0px -4px 10px -3px rgba(255, 255, 100, 0.15);
+  border: solid rgba(0, 0, 0, 0.2) 2px;
+  box-sizing: border-box;
+}
+
+.tileFormingWord.tileInWinPath {
+  filter: invert(1);
+  background-color: rgb(186, 109, 190);
+  box-shadow:
+    0px 0px 20px -3px #7e3f7caa,
+    inset 0px -4px 10px -3px rgba(255, 255, 100, 0.15);
+  border: solid rgb(0, 0, 0, 0.2) 3px !important;
+  transform: scale(1.05);
+  color: black;
+}
+
+.tileFormingWord.wildTile {
+  background-color: rgb(10 10 102);
+  color: white;
+}

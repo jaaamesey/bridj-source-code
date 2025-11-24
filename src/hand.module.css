@@ -1,0 +1,68 @@
+.hand {
+  width: 100%;
+  min-height: 64px;
+  background-color: var(--bg-color-puzzle-panel);
+  margin-bottom: 0px;
+  padding-bottom: 16px;
+  display: flex;
+  overflow-x: scroll;
+  scrollbar-width: none;
+  flex-shrink: 100px;
+  align-items: center;
+  box-shadow: 0px -0.5px 30px -3px rgba(255, 255, 255, 0.15);
+  border-top: var(--border-color-puzzle-panel) 2px solid;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 2.2em;
+  font-weight: 600;
+  transition:
+    filter 0.2s,
+    font-size 0.3s,
+    border 0.3s,
+    box-shadow 0.45s;
+}
+
+.tileInHand {
+  transition:
+    transform 0.35s,
+    opacity 0.3s 0.16s;
+}
+
+.tileBouncer {
+  opacity: 0;
+  animation: initialReveal forwards 0.73s;
+  animation-delay: calc(0.35s + pow(var(--indexInHand), 0.925) * 0.08s);
+}
+
+.tileEnteringHand {
+  transform: translateY(-16px);
+  opacity: 0;
+}
+
+@keyframes initialReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(0px);
+  }
+  5% {
+    opacity: 0.2;
+    transform: translateY(2px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-8px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: unset;
+  }
+}

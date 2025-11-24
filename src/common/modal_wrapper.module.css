@@ -1,0 +1,26 @@
+@property --top-mask {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+@property --bottom-mask {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.scrollBottom, .scrollTop, .scrollMiddle, .scrollAll {
+  --top-mask: 1;
+  --bottom-mask: 1;
+  mask-image: linear-gradient(180deg, rgba(0,0,0, var(--top-mask)) 0px, white 64px, white calc(100% - 64px), rgba(0,0,0, var(--bottom-mask)));
+  transition: --top-mask 0.25s, --bottom-mask 0.25s, transform 0.5s;
+}
+
+.scrollBottom, .scrollMiddle {
+  --top-mask: 0;
+}
+
+.scrollTop, .scrollMiddle {
+  --bottom-mask: 0;
+}
+

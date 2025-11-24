@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta
+      name="description"
+      content="Connect two words to each other using a bridge of your own words. A new puzzle becomes available each day."
+    />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/192.png" />
+    <title>bridj</title>
+    <script>
+      (() => {
+        const EPOCH = 1719756000000 + 600 * 60000;
+
+        window.__normalizeWeek = (week) => (week - 1) % 52 + 1;
+        window.__normalizeDay = (day) => (day - 1) % (52*7) + 1;
+
+        window.__getWeekFromDay = (day, normalize) =>
+          Math.max(1, Math.floor(((normalize ? window.__normalizeDay(day) : day) - 1) / 7) + 1);
+        window.__getDayAndWeek = () => {
+          const day =
+            Math.max(
+              0,
+              Math.floor(
+                (new Date().getTime() -
+                  new Date().getTimezoneOffset() * 60000 -
+                  EPOCH) /
+                  1000 /
+                  60 /
+                  60 /
+                  24,
+              ),
+            ) + 1;
+          const week = window.__getWeekFromDay(day, false);
+          return { week, day };
+        };
+        window.__dailyEpoch = EPOCH;
+
+        window.__getPuzzleBank = (week, isBlitz) => {
+          let isAltYear = Math.floor((week - 1)/52) % 2 == 1
+          if (isBlitz) {
+            isAltYear = !isAltYear;
+          }
+          return isAltYear ? 'puzzle_weeks_timed' : 'puzzle_weeks'
+        } 
+
+        const puzzleWeeks = new Map();
+        window.__fetchPuzzleWeek = (_week) => {
+            const week = window.__normalizeWeek(_week);
+            const p = puzzleWeeks.get(_week) ??
+            fetch(`/${window.__getPuzzleBank(_week)}/${week}.json`, {
+              cache: week === 0 ? "no-cache" : "default",
+            })
+              .then((r) => r.json())
+              .catch((e) => {
+                puzzleWeeks.delete(_week);
+                throw e;
+              });
+          puzzleWeeks.set(_week, p);
+          return p;
+        };
+        window.__fetchPuzzleWeek(window.__getDayAndWeek().week);
+
+        window.__getEarlyCloudPuzzleProgressResponse = (() => {
+          const puzzleDay = window.__getDayAndWeek().day;
+          const BRIDJ_USER_ID = JSON.parse(
+            localStorage.getItem("logged-in-user") ?? "null",
+          )?.userId;
+          if (!BRIDJ_USER_ID) {
+            return () => undefined;
+          }
+          let response = fetch(
+            `https://bridj.link/api/puzzle_progress?id=${puzzleDay}`,
+            {
+              method: "GET",
+              headers: { BRIDJ_USER_ID },
+            },
+          );
+          setTimeout(() => (response = undefined), 15000);
+          return (id) => (puzzleDay === id ? response : undefined);
+        })();
+      })();
+    </script>
+    <style>
+      @font-face {
+        font-family: mono;
+        src: url(/src/assets/chivo-mono.woff2);
+        font-display: swap;
+      }
+      @font-face {
+        font-family: ui;
+        src: url(/src/assets/piazzolla.woff2);
+        font-display: swap;
+      }
+      * {
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: pan-x pan-y;
+        tap-highlight-color: transparent;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+      :root {
+        --bg-color: rgb(55 52 66);
+        background-color: var(--bg-color);
+        font-family: mono, monospace;
+        line-height: 1.5;
+        font-weight: 300;
+        color: white;
+        font-synthesis: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        margin: 0;
+        overflow: hidden;
+        will-change: background-color;
+        transition: background-color 2.5s;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        overflow: hidden;
+      }
+      button:active {
+        animation: button-active 2s;
+        animation-fill-mode: forwards;
+      }
+      img {
+        pointer-events: none;
+      }
+      #loader * {
+        overflow: hidden !important;
+      }
+      @keyframes button-active {
+        0% {
+          transform: inherit;
+        }
+        8% {
+          transform: scale(1.075);
+        }
+        16% {
+          transform: scale(1.05);
+        }
+        40% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: inherit;
+        }
+      }
+      @keyframes load-shimmer {
+        0% {
+          opacity: 0.5;
+        }
+        65% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.5;
+        }
+      }
+    </style>
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7543894821443537"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-L2V7MWBT5K"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-L2V7MWBT5K");
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <noscript style="position: absolute">
+        It looks like you've got javascript disabled. Please enable it to play
+        the game.
+      </noscript>
+    </div>
+    <div
+      id="loader"
+      style="
+        z-index: 999999999;
+        top: 0;
+        pointer-events: none;
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        opacity: 0.1;
+        transition:
+          opacity 0.3s,
+          transform 0.6s;
+        transform: translateY(12px);
+      "
+    >
+      <div
+        id="loader-img"
+        style="
+          height: 50%;
+          min-height: 512px;
+          max-height: fit-content;
+          aspect-ratio: 6/9;
+          animation: load-shimmer 2s infinite;
+        "
+      >
+        <div
+          style="
+            text-align: center;
+            color: #eee;
+            font-family: mono, monospace;
+            font-weight: 500;
+          "
+        >
+          Loading...
+        </div>
+      </div>
+    </div>
+    <script>
+      if (localStorage.getItem("has-won-any-puzzle") !== "true") {
+        document.getElementById("loader").style.opacity = "1";
+        document.getElementById("loader").style.backgroundColor =
+          "rgb(225 225 230)";
+        document.getElementById("loader").style.marginTop = "-13px";
+        document.getElementById("loader").style.transition = "opacity 1s";
+        document.getElementById("loader-img").innerHTML =
+          "<div style='text-align: center; color: #888; font-family: mono, monospace; font-weight: 500'>Loading...</div>";
+      }
+    </script>
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>
